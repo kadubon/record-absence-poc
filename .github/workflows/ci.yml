@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@v4
+
+      - name: Sync dependencies
+        run: uv sync --dev
+
+      - name: Run tests
+        run: uv run pytest
+
+      - name: Run CLI smoke cases
+        run: |
+          uv run python -m record_absence_poc.cli run exact
+          uv run python -m record_absence_poc.cli run coupled
+          uv run python -m record_absence_poc.cli run disclosure
+          uv run python -m record_absence_poc.cli run tenure
+          uv run python -m record_absence_poc.cli run rag
+          uv run python -m record_absence_poc.cli export manifests
+          uv run python -m record_absence_poc.cli validate
+
+      - name: Fail if manifests were not generated
+        run: |
+          test -n "$(find manifests -maxdepth 1 -name '*.json' -print -quit)"
+
+      - name: Check committed examples
+        run: |
+          test -f docs/examples/sample_manifest.json
+          test -f docs/examples/sample_case_summary.csv
+          test -f docs/examples/sample_disclosure_trajectory.csv

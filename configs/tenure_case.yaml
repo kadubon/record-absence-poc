@@ -1,0 +1,86 @@
+family_id: tenure
+title: Eventual erasure under unresolved tenure
+kind: tenure
+description: Time-indexed finite case with monotone maintenance penalty growth.
+support_protocol_id: support_protocol_v1
+baseline_admissibility_id: baseline_rank_preorder_v1
+threshold_family_id: erasure
+frame:
+  id: tenure_frame_v1
+  anchors: [u_l]
+  axioms: {}
+  labels:
+    legacy_item:
+      sentence: "Legacy(u_l)"
+      block_id: retain_block
+  blocks:
+    retain_block:
+      anchors: [u_l]
+      boundary_fibers: [beta0]
+      theorem_relevant_labels: [legacy_item]
+  candidate_ontologies:
+    - id: KEEP
+      labels: [legacy_item]
+    - id: OMIT
+      labels: []
+defaults:
+  - id: d_keep
+    trigger_records: [r_support]
+    supports: [legacy_item]
+  - id: d_resolve
+    trigger_records: [r_resolve]
+    supports: [legacy_item]
+bundles:
+  - id: b_keep
+    block_id: retain_block
+    trigger_records: [r_support]
+    support_claims: [legacy_item]
+    provenance_signature: p_support
+    weight: 2.0
+    required_defaults: [d_keep]
+  - id: b_resolve
+    block_id: retain_block
+    trigger_records: [r_resolve]
+    support_claims: [legacy_item]
+    provenance_signature: p_resolve
+    weight: 1.0
+    required_defaults: [d_resolve]
+issues:
+  - id: provenance_gap
+    label_id: legacy_item
+    trigger_records: [r_support]
+    resolved_by_records: [r_resolve]
+    burden:
+      kind: linear
+      slope: 1.0
+      intercept: 0.0
+closure_rules: []
+soft_requirements: {}
+penalty_envelope:
+  burden_weight: 1.0
+  closure_weight: 1.0
+scenarios:
+  - id: tenure_erasure
+    theorem_demo_name: Eventual erasure via unresolved-tenure penalty growth
+    actual:
+      id: actual_tenure
+      records: [r_support]
+      issue_memory:
+        legacy_item:
+          provenance_gap: 0
+    baselines:
+      - id: baseline_resolved
+        rank: 2
+        records: [r_support, r_resolve]
+    comparison:
+      id: tenure_keep_vs_omit
+      theorem_demo_name: Eventual erasure via unresolved-tenure penalty growth
+      target_label: legacy_item
+      rival_label: omit_legacy_item
+      block_id: retain_block
+      threshold_family_id: erasure
+      theorem_relevant_label_families:
+        - [legacy_item]
+    horizon: 5
+    export_figure: true
+    notes: Under the configured linear response, omission first becomes preferred at time step 3.

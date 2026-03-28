@@ -1,0 +1,119 @@
+family_id: rag
+title: Retrieval analogy demonstration
+kind: rag
+description: Computational analogy mapping retrieval, provenance, and access failure into the same finite framework.
+support_protocol_id: support_protocol_v1
+baseline_admissibility_id: baseline_rank_preorder_v1
+threshold_family_id: exact_zero
+frame:
+  id: rag_fixed_frame_v1
+  anchors: [u_h]
+  axioms:
+    mutually_exclusive:
+      - [retrieved_surrogate, routine_entity]
+  labels:
+    retrieved_surrogate:
+      sentence: "Surrogate(u_h)"
+      block_id: hypothesis_block
+    routine_entity:
+      sentence: "Routine(u_h)"
+      block_id: hypothesis_block
+  blocks:
+    hypothesis_block:
+      anchors: [u_h]
+      boundary_fibers: [beta0]
+      theorem_relevant_labels: [retrieved_surrogate, routine_entity]
+  candidate_ontologies:
+    - id: H_SURROGATE
+      labels: [retrieved_surrogate]
+    - id: H_ROUTINE
+      labels: [routine_entity]
+    - id: H_NONE
+      labels: []
+defaults:
+  - id: d_doc_header
+    trigger_records: [d1]
+    supports: [retrieved_surrogate]
+  - id: d_alias_note
+    trigger_records: [d2]
+    supports: [retrieved_surrogate]
+    defeated_by_records: [d3]
+  - id: d_routine_explainer
+    trigger_records: [d3]
+    supports: [routine_entity]
+bundles:
+  - id: rb1
+    block_id: hypothesis_block
+    trigger_records: [d1]
+    support_claims: [retrieved_surrogate]
+    provenance_signature: p_retrieval_header
+    weight: 2.0
+    required_defaults: [d_doc_header]
+  - id: rb2
+    block_id: hypothesis_block
+    trigger_records: [d2]
+    support_claims: [retrieved_surrogate]
+    provenance_signature: p_alias
+    weight: 2.0
+    required_defaults: [d_alias_note]
+  - id: rb3
+    block_id: hypothesis_block
+    trigger_records: [d3]
+    support_claims: [routine_entity]
+    provenance_signature: p_routine
+    weight: 5.0
+    required_defaults: [d_routine_explainer]
+issues:
+  - id: provenance_gap
+    label_id: retrieved_surrogate
+    trigger_records: [d1]
+    resolved_by_records: [d4]
+    burden:
+      kind: linear
+      slope: 1.0
+      intercept: 0.0
+closure_rules:
+  - id: provenance_review
+    label_id: retrieved_surrogate
+    missing_records: [d4]
+    burden: 0.5
+soft_requirements: {}
+penalty_envelope:
+  burden_weight: 1.0
+  closure_weight: 1.0
+scenarios:
+  - id: rag_analogy
+    theorem_demo_name: RAG-style analogy for retrieval, disclosure, and provenance failure
+    actual:
+      id: rag_partial
+      records: [d1, d2]
+      issue_memory:
+        retrieved_surrogate:
+          provenance_gap: 0
+    baselines:
+      - id: rag_full
+        rank: 2
+        records: [d1, d2, d3, d4]
+    comparison:
+      id: rag_partial_surrogate
+      theorem_demo_name: RAG-style analogy for retrieval, disclosure, and provenance failure
+      target_label: retrieved_surrogate
+      rival_label: routine_entity
+      block_id: hypothesis_block
+      threshold_family_id: exact_zero
+      theorem_relevant_label_families:
+        - [retrieved_surrogate, routine_entity]
+    disclosures:
+      - id: routine_explanation_retrieved
+        new_records: [d3]
+        description: Later retrieval of a routine explanation defeats the surrogate.
+    coupling:
+      hypothesis_block:
+        beta0:
+          delta_sup: 0.0
+          delta_iss: 0.0
+          delta_cl: 0.0
+          delta_reopt: 0.0
+    horizon: 5
+    export_figure: true
+    notes: This case is an analogy for retrieval systems, not a general theorem about all RAG implementations.

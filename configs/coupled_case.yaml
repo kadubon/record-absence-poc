@@ -1,0 +1,186 @@
+family_id: coupled
+title: Operational bounded-coupling demonstrations
+kind: coupled
+description: Exact frame reused with explicit residual interactions and conservative coupling envelopes.
+support_protocol_id: support_protocol_v1
+baseline_admissibility_id: baseline_rank_preorder_v1
+threshold_family_id: operational_margin
+frame:
+  id: archive_fixed_frame_v1
+  anchors: [u_s, u_r, u_p]
+  axioms:
+    mutually_exclusive:
+      - [surrogate_subproject, routine_redaction]
+  labels:
+    surrogate_subproject:
+      sentence: "Sub(u_s)"
+      block_id: rival_block
+    routine_redaction:
+      sentence: "Routine(u_r)"
+      block_id: rival_block
+    personnel_entry:
+      sentence: "Person(u_p)"
+      block_id: personnel_block
+  blocks:
+    rival_block:
+      anchors: [u_s, u_r]
+      boundary_fibers: [beta0]
+      theorem_relevant_labels: [surrogate_subproject, routine_redaction]
+    personnel_block:
+      anchors: [u_p]
+      boundary_fibers: [gamma0]
+      theorem_relevant_labels: [personnel_entry]
+  candidate_ontologies:
+    - id: O_RN
+      labels: [routine_redaction]
+    - id: O_RP
+      labels: [routine_redaction, personnel_entry]
+    - id: O_SN
+      labels: [surrogate_subproject]
+    - id: O_SP
+      labels: [surrogate_subproject, personnel_entry]
+defaults:
+  - id: d_sub_header
+    trigger_records: [t1]
+    supports: [surrogate_subproject]
+  - id: d_sub_redaction
+    trigger_records: [t2]
+    supports: [surrogate_subproject]
+    defeated_by_records: [t3]
+  - id: d_routine_memo
+    trigger_records: [t3]
+    supports: [routine_redaction]
+  - id: d_personnel
+    trigger_records: [t4]
+    supports: [personnel_entry]
+  - id: d_custody
+    trigger_records: [t5]
+    supports: [personnel_entry]
+bundles:
+  - id: b1
+    block_id: rival_block
+    trigger_records: [t1]
+    support_claims: [surrogate_subproject]
+    provenance_signature: p_header
+    weight: 2.0
+    required_defaults: [d_sub_header]
+  - id: b2
+    block_id: rival_block
+    trigger_records: [t2]
+    support_claims: [surrogate_subproject]
+    provenance_signature: p_redaction
+    weight: 2.0
+    required_defaults: [d_sub_redaction]
+  - id: b3
+    block_id: rival_block
+    trigger_records: [t3]
+    support_claims: [routine_redaction]
+    provenance_signature: p_routine
+    weight: 5.0
+    required_defaults: [d_routine_memo]
+  - id: b4
+    block_id: personnel_block
+    trigger_records: [t4]
+    support_claims: [personnel_entry]
+    provenance_signature: p_manifest
+    weight: 1.0
+    required_defaults: [d_personnel]
+  - id: b5
+    block_id: personnel_block
+    trigger_records: [t5]
+    support_claims: [personnel_entry]
+    provenance_signature: p_ledger
+    issue_effects: [custody_gap]
+    weight: 1.0
+    required_defaults: [d_custody]
+issues:
+  - id: custody_gap
+    label_id: personnel_entry
+    trigger_records: [t4]
+    resolved_by_records: [t5]
+    burden:
+      kind: linear
+      slope: 3.0
+      intercept: 0.0
+closure_rules:
+  - id: custody_review
+    label_id: personnel_entry
+    missing_records: [t5]
+    burden: 1.0
+soft_requirements: {}
+penalty_envelope:
+  burden_weight: 1.0
+  closure_weight: 1.0
+scenarios:
+  - id: coupled_positive
+    theorem_demo_name: Operational lifting with margin larger than two times epsilon
+    actual:
+      id: actual_coupled_small
+      records: [t1, t2, t4]
+      issue_memory:
+        personnel_entry:
+          custody_gap: 1
+    baselines:
+      - id: baseline_complete
+        rank: 2
+        records: [t1, t2, t3, t4, t5]
+    comparison:
+      id: coupled_positive_rival
+      theorem_demo_name: Operational lifting with margin larger than two times epsilon
+      target_label: surrogate_subproject
+      rival_label: routine_redaction
+      block_id: rival_block
+      threshold_family_id: operational_margin
+      theorem_relevant_label_families:
+        - [surrogate_subproject, routine_redaction]
+        - [personnel_entry]
+    interactions:
+      - id: sub_personnel_review_penalty
+        if_all_labels: [surrogate_subproject, personnel_entry]
+        effect: -0.4
+      - id: routine_personnel_review_bonus
+        if_all_labels: [routine_redaction, personnel_entry]
+        effect: 0.3
+    coupling:
+      rival_block:
+        beta0:
+          delta_sup: 0.4
+          delta_iss: 0.0
+          delta_cl: 0.0
+          delta_reopt: 0.3
+    notes: Positive operational case with audited residual interaction smaller than half the local margin.
+  - id: coupled_negative_control
+    theorem_demo_name: Negative control with insufficient local margin relative to epsilon
+    actual:
+      id: actual_coupled_large
+      records: [t1, t2, t4, t5]
+      issue_memory: {}
+    baselines:
+      - id: baseline_complete
+        rank: 2
+        records: [t1, t2, t3, t4, t5]
+    comparison:
+      id: coupled_negative_rival
+      theorem_demo_name: Negative control with insufficient local margin relative to epsilon
+      target_label: surrogate_subproject
+      rival_label: routine_redaction
+      block_id: rival_block
+      threshold_family_id: operational_margin
+      theorem_relevant_label_families:
+        - [surrogate_subproject, routine_redaction]
+        - [personnel_entry]
+    interactions:
+      - id: large_sub_personnel_penalty
+        if_all_labels: [surrogate_subproject, personnel_entry]
+        effect: -3.4
+      - id: large_routine_personnel_bonus
+        if_all_labels: [routine_redaction, personnel_entry]
+        effect: 3.4
+    coupling:
+      rival_block:
+        beta0:
+          delta_sup: 1.2
+          delta_iss: 0.9
+          delta_cl: 0.8
+          delta_reopt: 0.6
+    notes: Margin does not exceed two times the conservative residual-coupling envelope, so the claim is withheld.

@@ -1,0 +1,168 @@
+family_id: exact
+title: Exact zero-coupling archive demonstration
+kind: exact
+description: Small audited archive-style frame with exact block separability by construction.
+support_protocol_id: support_protocol_v1
+baseline_admissibility_id: baseline_rank_preorder_v1
+threshold_family_id: exact_zero
+frame:
+  id: archive_fixed_frame_v1
+  anchors: [u_s, u_r, u_p]
+  axioms:
+    mutually_exclusive:
+      - [surrogate_subproject, routine_redaction]
+  labels:
+    surrogate_subproject:
+      sentence: "Sub(u_s)"
+      block_id: rival_block
+      description: Surrogate legacy label induced by absent routine memo.
+    routine_redaction:
+      sentence: "Routine(u_r)"
+      block_id: rival_block
+      description: Legacy routine explanation restored by disclosure.
+    personnel_entry:
+      sentence: "Person(u_p)"
+      block_id: personnel_block
+      description: Independent retained personnel label.
+  blocks:
+    rival_block:
+      anchors: [u_s, u_r]
+      boundary_fibers: [beta0]
+      theorem_relevant_labels: [surrogate_subproject, routine_redaction]
+    personnel_block:
+      anchors: [u_p]
+      boundary_fibers: [gamma0]
+      theorem_relevant_labels: [personnel_entry]
+  candidate_ontologies:
+    - id: O_RN
+      labels: [routine_redaction]
+    - id: O_RP
+      labels: [routine_redaction, personnel_entry]
+    - id: O_SN
+      labels: [surrogate_subproject]
+    - id: O_SP
+      labels: [surrogate_subproject, personnel_entry]
+defaults:
+  - id: d_sub_header
+    trigger_records: [t1]
+    supports: [surrogate_subproject]
+  - id: d_sub_redaction
+    trigger_records: [t2]
+    supports: [surrogate_subproject]
+    defeated_by_records: [t3]
+  - id: d_routine_memo
+    trigger_records: [t3]
+    supports: [routine_redaction]
+  - id: d_personnel
+    trigger_records: [t4]
+    supports: [personnel_entry]
+  - id: d_custody
+    trigger_records: [t5]
+    supports: [personnel_entry]
+bundles:
+  - id: b1
+    block_id: rival_block
+    trigger_records: [t1]
+    support_claims: [surrogate_subproject]
+    provenance_signature: p_header
+    weight: 2.0
+    required_defaults: [d_sub_header]
+    edges:
+      - source: t1
+        target: surrogate_subproject
+        edge_type: default_support
+  - id: b2
+    block_id: rival_block
+    trigger_records: [t2]
+    support_claims: [surrogate_subproject]
+    provenance_signature: p_redaction
+    weight: 2.0
+    required_defaults: [d_sub_redaction]
+    edges:
+      - source: t2
+        target: surrogate_subproject
+        edge_type: defeasible_support
+  - id: b3
+    block_id: rival_block
+    trigger_records: [t3]
+    support_claims: [routine_redaction]
+    provenance_signature: p_routine
+    weight: 5.0
+    required_defaults: [d_routine_memo]
+    edges:
+      - source: t3
+        target: routine_redaction
+        edge_type: corrective_support
+  - id: b4
+    block_id: personnel_block
+    trigger_records: [t4]
+    support_claims: [personnel_entry]
+    provenance_signature: p_manifest
+    weight: 1.0
+    required_defaults: [d_personnel]
+    edges:
+      - source: t4
+        target: personnel_entry
+        edge_type: support
+  - id: b5
+    block_id: personnel_block
+    trigger_records: [t5]
+    support_claims: [personnel_entry]
+    provenance_signature: p_ledger
+    issue_effects: [custody_gap]
+    weight: 1.0
+    required_defaults: [d_custody]
+    edges:
+      - source: t5
+        target: personnel_entry
+        edge_type: support
+issues:
+  - id: custody_gap
+    label_id: personnel_entry
+    trigger_records: [t4]
+    resolved_by_records: [t5]
+    burden:
+      kind: linear
+      slope: 3.0
+      intercept: 0.0
+closure_rules:
+  - id: custody_review
+    label_id: personnel_entry
+    missing_records: [t5]
+    burden: 1.0
+soft_requirements: {}
+penalty_envelope:
+  burden_weight: 1.0
+  closure_weight: 1.0
+scenarios:
+  - id: exact_zero_coupling
+    theorem_demo_name: Exact local-to-global lifting in a zero-coupling case
+    actual:
+      id: actual_partial
+      records: [t1, t2, t4]
+      issue_memory:
+        personnel_entry:
+          custody_gap: 1
+    baselines:
+      - id: baseline_complete
+        rank: 2
+        records: [t1, t2, t3, t4, t5]
+    comparison:
+      id: exact_archive_rival
+      theorem_demo_name: Exact local-to-global lifting in a zero-coupling case
+      target_label: surrogate_subproject
+      rival_label: routine_redaction
+      block_id: rival_block
+      threshold_family_id: exact_zero
+      theorem_relevant_label_families:
+        - [surrogate_subproject, routine_redaction]
+        - [personnel_entry]
+    coupling:
+      rival_block:
+        beta0:
+          delta_sup: 0.0
+          delta_iss: 0.0
+          delta_cl: 0.0
+          delta_reopt: 0.0
+    export_figure: true
+    notes: Preferred-set change is driven by record absence within a fixed frame; no unrestricted label creation is claimed.

@@ -1,0 +1,13 @@
+families:
+  exact_zero:
+    description: Exact claims require zero residual coupling by construction.
+    margin_multiplier: 2.0
+    exact_requires_zero_coupling: true
+  operational_margin:
+    description: Operational claims require local margin greater than two times the conservative coupling budget.
+    margin_multiplier: 2.0
+    exact_requires_zero_coupling: false
+  erasure:
+    description: Eventual-erasure manifests use the same two-epsilon threshold family but with zero certified coupling.
+    margin_multiplier: 2.0
+    exact_requires_zero_coupling: true

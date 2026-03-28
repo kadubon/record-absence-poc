@@ -1,0 +1,27 @@
+[project]
+name = "record-absence-poc"
+version = "0.3.0"
+description = "Finite, auditable PoC v3 for fixed-frame comparison claims under record absence, disclosure, coupling, and tenure."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.10.8",
+    "pyyaml>=6.0.3",
+    "typer>=0.24.1",
+]
+
+[project.scripts]
+record-absence-poc = "record_absence_poc.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

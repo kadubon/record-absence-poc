@@ -1,0 +1,586 @@
+{
+  "analyst_chosen_parameters": [
+    {
+      "name": "support_protocol_id",
+      "source": "analyst_parameter",
+      "value": "support_protocol_v1"
+    },
+    {
+      "name": "tie_break_rule",
+      "source": "analyst_parameter",
+      "value": "lexical_bundle_id"
+    },
+    {
+      "name": "penalty_envelope",
+      "source": "analyst_parameter",
+      "value": {
+        "burden_weight": 1.0,
+        "closure_weight": 1.0
+      }
+    }
+  ],
+  "baseline_admissibility_specification": {
+    "description": "Highest published admissibility rank determines the maximal baseline witness family.",
+    "id": "baseline_rank_preorder_v1",
+    "rank_field": "rank",
+    "selector": "highest_rank"
+  },
+  "block_catalogue": {
+    "personnel_block": {
+      "anchors": [
+        "u_p"
+      ],
+      "boundary_feature_order": [
+        "outside_labels",
+        "unresolved_issues",
+        "open_closure_rules",
+        "support_conflict"
+      ],
+      "declared_boundary_fibers": [
+        "gamma0"
+      ],
+      "theorem_relevant_labels": [
+        "personnel_entry"
+      ]
+    },
+    "rival_block": {
+      "anchors": [
+        "u_s",
+        "u_r"
+      ],
+      "boundary_feature_order": [
+        "outside_labels",
+        "unresolved_issues",
+        "open_closure_rules",
+        "support_conflict"
+      ],
+      "declared_boundary_fibers": [
+        "beta0"
+      ],
+      "theorem_relevant_labels": [
+        "surrogate_subproject",
+        "routine_redaction"
+      ]
+    }
+  },
+  "case_id": "disclosure_multistage_hard_exclusion_stage2",
+  "conservative_envelopes": [
+    {
+      "name": "configured_coupling_caps",
+      "source": "external_conservative_cap",
+      "value": {
+        "rival_block:beta0": {
+          "closure_spillover_cap": 0.0,
+          "issue_propagation_cap": 0.0,
+          "outside_reoptimization_cap": 0.0,
+          "support_spillover_cap": 0.0
+        }
+      }
+    }
+  ],
+  "coupling_budgets": {
+    "rival_block:outside:none|issues:clear|closure:clear|conflict:no|interactions:none": {
+      "audit_breakdown": {
+        "closure_spillover": 1.0,
+        "issue_propagation": 3.0,
+        "outside_reoptimization": 0.0,
+        "support_spillover": 0.0
+      },
+      "audit_epsilon_hat": 4.0,
+      "caps": {
+        "closure_spillover_cap": 0.0,
+        "issue_propagation_cap": 0.0,
+        "outside_reoptimization_cap": 0.0,
+        "support_spillover_cap": 0.0
+      },
+      "epsilon_hat": 0.0,
+      "final_breakdown": {
+        "closure_spillover": 0.0,
+        "issue_propagation": 0.0,
+        "outside_reoptimization": 0.0,
+        "support_spillover": 0.0
+      }
+    }
+  },
+  "derived_audit_quantities": [
+    {
+      "name": "violation_vectors",
+      "source": "audit_function",
+      "value": {
+        "O_RN": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "O_RP": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "O_SN": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "O_SP": [
+          0,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "name": "derived_constraints",
+      "source": "audit_function",
+      "value": {
+        "O_RN": [],
+        "O_RP": [
+          "derived:unresolved_issue:custody_gap",
+          "derived:closure_open:custody_review"
+        ],
+        "O_SN": [
+          "derived:residual_support_below_floor:surrogate_subproject"
+        ],
+        "O_SP": [
+          "derived:unresolved_issue:custody_gap",
+          "derived:closure_open:custody_review",
+          "derived:residual_support_below_floor:surrogate_subproject"
+        ]
+      }
+    },
+    {
+      "name": "issue_statuses",
+      "source": "audit_function",
+      "value": {
+        "O_RN": [],
+        "O_RP": [
+          {
+            "burden": 3.0,
+            "issue_id": "custody_gap",
+            "label_id": "personnel_entry",
+            "source_memory_tenure": 1,
+            "tenure": 1,
+            "unresolved": true
+          }
+        ],
+        "O_SN": [],
+        "O_SP": [
+          {
+            "burden": 3.0,
+            "issue_id": "custody_gap",
+            "label_id": "personnel_entry",
+            "source_memory_tenure": 1,
+            "tenure": 1,
+            "unresolved": true
+          }
+        ]
+      }
+    }
+  ],
+  "disclosure_identifiers": [
+    "routine_hint_disclosed",
+    "official_routine_classification_disclosed"
+  ],
+  "disclosure_stage_metadata": {
+    "stage_index": 2,
+    "stage_name": "official_routine_classification_disclosed",
+    "trajectory_length": 3
+  },
+  "feasibility_diagnostics": {
+    "O_RN": {
+      "derived_constraints": [],
+      "feasible": true,
+      "hard_excluded": false,
+      "hard_exclusion_categories": [],
+      "hard_exclusion_reasons": [],
+      "violation_vector": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "O_RP": {
+      "derived_constraints": [
+        "derived:unresolved_issue:custody_gap",
+        "derived:closure_open:custody_review"
+      ],
+      "feasible": true,
+      "hard_excluded": false,
+      "hard_exclusion_categories": [],
+      "hard_exclusion_reasons": [],
+      "violation_vector": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "O_SN": {
+      "derived_constraints": [
+        "derived:residual_support_below_floor:surrogate_subproject"
+      ],
+      "feasible": false,
+      "hard_excluded": true,
+      "hard_exclusion_categories": [
+        "record_induced_hard_incompatibility"
+      ],
+      "hard_exclusion_reasons": [
+        "record:official_routine_classification:Official routine classification contradicts the surrogate interpretation."
+      ],
+      "violation_vector": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "O_SP": {
+      "derived_constraints": [
+        "derived:unresolved_issue:custody_gap",
+        "derived:closure_open:custody_review",
+        "derived:residual_support_below_floor:surrogate_subproject"
+      ],
+      "feasible": false,
+      "hard_excluded": true,
+      "hard_exclusion_categories": [
+        "record_induced_hard_incompatibility"
+      ],
+      "hard_exclusion_reasons": [
+        "record:official_routine_classification:Official routine classification contradicts the surrogate interpretation."
+      ],
+      "violation_vector": [
+        0,
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "feasibility_status_changes": [
+    {
+      "after_feasible": false,
+      "after_hard_constraints": [
+        "record:official_routine_classification:Official routine classification contradicts the surrogate interpretation."
+      ],
+      "after_violation_vector": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "before_feasible": true,
+      "before_hard_constraints": [],
+      "before_violation_vector": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ontology_id": "O_SN"
+    },
+    {
+      "after_feasible": false,
+      "after_hard_constraints": [
+        "record:official_routine_classification:Official routine classification contradicts the surrogate interpretation."
+      ],
+      "after_violation_vector": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "before_feasible": true,
+      "before_hard_constraints": [],
+      "before_violation_vector": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ontology_id": "O_SP"
+    }
+  ],
+  "final_claim_status": "reported_exact_after_disclosure",
+  "final_epsilon_hat": {
+    "rival_block:outside:none|issues:clear|closure:clear|conflict:no|interactions:none": 0.0
+  },
+  "frame_hash": "b274cd3c49203d67af59489179e2e55250a2cb96e6c1bdaac3f96a68b683b05a",
+  "frame_identifier": "archive_fixed_frame_v1",
+  "hard_exclusion_reasons": {
+    "O_SN": {
+      "categories": [
+        "record_induced_hard_incompatibility"
+      ],
+      "reasons": [
+        "record:official_routine_classification:Official routine classification contradicts the surrogate interpretation."
+      ]
+    },
+    "O_SP": {
+      "categories": [
+        "record_induced_hard_incompatibility"
+      ],
+      "reasons": [
+        "record:official_routine_classification:Official routine classification contradicts the surrogate interpretation."
+      ]
+    }
+  },
+  "local_margins": {
+    "rival_block:outside:none|issues:clear|closure:clear|conflict:no|interactions:none": {
+      "margin": 4.0,
+      "rival_label": "surrogate_subproject",
+      "rival_max_local_score": 2.0,
+      "target_label": "routine_redaction",
+      "target_min_local_score": 6.0
+    }
+  },
+  "manifest_hash": "a8ee9a79a5bbccd3eb34f60c10851536379a0c4cf634defb8aeada49f8ebb1c1",
+  "manifest_version": 3,
+  "notes": "Disclosure trajectory state.",
+  "observed_quantities": [
+    {
+      "name": "actual_records",
+      "source": "logged",
+      "value": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t6",
+        "t7"
+      ]
+    },
+    {
+      "name": "issue_memory",
+      "source": "logged",
+      "value": {
+        "personnel_entry": {
+          "custody_gap": 1
+        }
+      }
+    },
+    {
+      "name": "canonical_support_bundles",
+      "source": "logged",
+      "value": {
+        "O_RN": [
+          "b3",
+          "b6"
+        ],
+        "O_RP": [
+          "b3",
+          "b4",
+          "b6"
+        ],
+        "O_SN": [
+          "b1"
+        ],
+        "O_SP": [
+          "b1",
+          "b4"
+        ]
+      }
+    },
+    {
+      "name": "preferred_global_scores",
+      "source": "logged",
+      "value": {
+        "O_RN": 6.0,
+        "O_RP": 3.0,
+        "O_SN": 2.0,
+        "O_SP": -1.0
+      }
+    },
+    {
+      "name": "disclosure_audit",
+      "source": "logged",
+      "value": {
+        "added_bundles": [
+          "b3"
+        ],
+        "added_records": [
+          "t3",
+          "t7"
+        ],
+        "defeated_defaults": [
+          "d_sub_redaction"
+        ],
+        "removed_bundles": [
+          "b2"
+        ]
+      }
+    }
+  ],
+  "realized_boundary_fiber_identifiers": [
+    "outside:none|issues:clear|closure:clear|conflict:no|interactions:none"
+  ],
+  "realized_boundary_state_human_summary": {
+    "rival_block:outside:none|issues:clear|closure:clear|conflict:no|interactions:none": "outside support: none; outside issues: clear; outside closure: clear; cross-block interactions: none; support conflict: no"
+  },
+  "realized_boundary_state_summary": {
+    "rival_block:outside:none|issues:clear|closure:clear|conflict:no|interactions:none": {
+      "active_bundle_ids": [
+        "b3",
+        "b6"
+      ],
+      "active_default_ids": [
+        "d_routine_hint",
+        "d_routine_memo",
+        "d_sub_header"
+      ],
+      "conflict_interaction_state": {
+        "active_interaction_ids": [],
+        "support_conflict": false
+      },
+      "fiber_id": "outside:none|issues:clear|closure:clear|conflict:no|interactions:none",
+      "human_summary": "outside support: none; outside issues: clear; outside closure: clear; cross-block interactions: none; support conflict: no",
+      "outside_closure_state": {
+        "open_closure_rule_ids": []
+      },
+      "outside_issue_state": {
+        "unresolved_issue_ids": []
+      },
+      "outside_support_state": {
+        "outside_bundle_ids": [],
+        "outside_labels": []
+      },
+      "supported_labels": [
+        "routine_redaction"
+      ]
+    }
+  },
+  "reorganization_breakdown": {
+    "after": {
+      "gap_components": {
+        "closure_contribution": 0.0,
+        "issue_state_contribution": 0.0,
+        "reoptimization_coupling_contribution": 0,
+        "support_change_contribution": -4.0,
+        "total": -4.0
+      },
+      "hard_feasibility_shift": {
+        "rival_hard_excluded": false,
+        "target_hard_excluded": true
+      },
+      "rival_components": {
+        "closure_contribution": -0.0,
+        "issue_state_contribution": -0.0,
+        "reoptimization_coupling_contribution": 0,
+        "support_change_contribution": 6.0,
+        "total": 6.0
+      },
+      "rival_reference_ontology": "O_RN",
+      "target_components": {
+        "closure_contribution": -0.0,
+        "issue_state_contribution": -0.0,
+        "reoptimization_coupling_contribution": 0,
+        "support_change_contribution": 2.0,
+        "total": 2.0
+      },
+      "target_reference_ontology": "O_SN"
+    },
+    "before": {
+      "gap_components": {
+        "closure_contribution": 0.0,
+        "issue_state_contribution": 0.0,
+        "reoptimization_coupling_contribution": 0,
+        "support_change_contribution": 4.0,
+        "total": 4.0
+      },
+      "hard_feasibility_shift": {
+        "rival_hard_excluded": false,
+        "target_hard_excluded": false
+      },
+      "rival_components": {
+        "closure_contribution": -0.0,
+        "issue_state_contribution": -0.0,
+        "reoptimization_coupling_contribution": 0,
+        "support_change_contribution": 1.0,
+        "total": 1.0
+      },
+      "rival_reference_ontology": "O_RN",
+      "target_components": {
+        "closure_contribution": -0.0,
+        "issue_state_contribution": -0.0,
+        "reoptimization_coupling_contribution": 0,
+        "support_change_contribution": 5.0,
+        "total": 5.0
+      },
+      "target_reference_ontology": "O_SN"
+    },
+    "feasibility_status_changes": [
+      {
+        "after_feasible": false,
+        "after_hard_constraints": [
+          "record:official_routine_classification:Official routine classification contradicts the surrogate interpretation."
+        ],
+        "after_violation_vector": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "before_feasible": true,
+        "before_hard_constraints": [],
+        "before_violation_vector": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "ontology_id": "O_SN"
+      },
+      {
+        "after_feasible": false,
+        "after_hard_constraints": [
+          "record:official_routine_classification:Official routine classification contradicts the surrogate interpretation."
+        ],
+        "after_violation_vector": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "before_feasible": true,
+        "before_hard_constraints": [],
+        "before_violation_vector": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "ontology_id": "O_SP"
+      }
+    ],
+    "from_stack": "actual_multistage_pre+routine_hint_disclosed",
+    "gap_delta": {
+      "closure_contribution": 0.0,
+      "issue_state_contribution": 0.0,
+      "reoptimization_coupling_contribution": 0,
+      "support_change_contribution": -8.0,
+      "total": -8.0
+    },
+    "to_stack": "actual_multistage_pre+routine_hint_disclosed+official_routine_classification_disclosed"
+  },
+  "support_protocol_hash": "4385cba8071236590947e46189d17ce726fb84db6e846ecea9faae31855d786e",
+  "support_protocol_identifier": "support_protocol_v1",
+  "theorem_demo_name": "Multi-stage disclosure trajectory with final hard exclusion",
+  "theorem_relevant_label_families": [
+    [
+      "surrogate_subproject",
+      "routine_redaction"
+    ],
+    [
+      "personnel_entry"
+    ]
+  ],
+  "threshold_family": "exact_zero",
+  "withheld_reason": null,
+  "witness_signature_identifiers": [
+    "sig-eb64efc64c17"
+  ]
+}

@@ -1,0 +1,4 @@
+id: baseline_rank_preorder_v1
+description: Highest published admissibility rank determines the maximal baseline witness family.
+selector: highest_rank
+rank_field: rank

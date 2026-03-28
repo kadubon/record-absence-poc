@@ -1,0 +1,3 @@
+from_stack,to_stack,support_change_contribution,issue_state_contribution,closure_contribution,reoptimization_coupling_contribution,total,feasibility_changes
+actual_multistage_pre,actual_multistage_pre+routine_hint_disclosed,-1.0,0.0,0.0,0,-1.0,0
+actual_multistage_pre+routine_hint_disclosed,actual_multistage_pre+routine_hint_disclosed+official_routine_classification_disclosed,-8.0,0.0,0.0,0,-8.0,2

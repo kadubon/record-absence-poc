@@ -1,0 +1,9 @@
+id: support_protocol_v1
+description: Published observer-side scoring protocol for canonical grounded bundle selection.
+corroboration_coefficients:
+  surrogate_subproject: 1.0
+  personnel_entry: 1.0
+  retrieved_surrogate: 1.0
+redundancy_coefficients: {}
+default_redundancy_coefficient: 0.0
+tie_break_rule: lexical_bundle_id

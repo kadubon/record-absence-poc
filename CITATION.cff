@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the associated paper."
+title: "record-absence-poc"
+type: software
+license: "Apache-2.0"
+authors:
+  - family-names: "Takahashi"
+    given-names: "K."
+repository-code: "https://github.com/kadubon/record-absence-poc"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Takahashi"
+      given-names: "K."
+  title: "Record Absence and Preference Reorganization on a Fixed Comparison Frame"
+  year: 2026
+  publisher: "Zenodo"
+  doi: "10.5281/zenodo.19272154"
+  url: "https://doi.org/10.5281/zenodo.19272154"
+  note: "Paper license: CC-BY-4.0."

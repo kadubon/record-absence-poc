@@ -1,0 +1,4 @@
+stage_index,stack_id,preferred,claim_status,withheld_reason,hard_excluded_surrogate,surrogate_feasible,routine_feasible
+0,actual_multistage_pre,O_SN,reported_exact,,False,True,True
+1,actual_multistage_pre+routine_hint_disclosed,O_SN,reported_exact_after_disclosure,,False,True,True
+2,actual_multistage_pre+routine_hint_disclosed+official_routine_classification_disclosed,O_RN,reported_exact_after_disclosure,,True,False,True

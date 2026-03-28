@@ -1,0 +1,8 @@
+family,scenario_id,claim_status,actual_preferred,local_margin,epsilon_hat,withheld_reason,manifest
+exact,exact_zero_coupling,reported_exact,O_SN,5.0,0.0,,exact_zero_coupling.json
+coupled,coupled_positive,reported_operational,O_SN,5.0,0.7,,coupled_positive.json
+coupled,coupled_negative_control,withheld,O_RP,5.0,2.6,margin 5.000 <= 2.0 * epsilon_hat 2.600; dominant budget component is support_spillover=1.200,coupled_negative_control.json
+disclosure,disclosure_reversal,reported_exact_after_disclosure,O_RN,3.0,0.0,,disclosure_reversal_stage1.json
+disclosure,disclosure_multistage_hard_exclusion,reported_exact_after_disclosure,O_RN,4.0,0.0,,disclosure_multistage_hard_exclusion_stage2.json
+tenure,tenure_erasure,reported_eventual_erasure,OMIT,2.0,0.0,,tenure_erasure.json
+rag,rag_analogy,reported_rag_provenance_penalty,H_ROUTINE,4.5,0.0,,rag_analogy_provenance.json

@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+wheels/
+*.egg-info/
+
+# Environments
+.venv/
+
+# Generated manifests and outputs
+manifests/*.json
+outputs/figures/*
+outputs/tables/*
+!manifests/.gitkeep
+!outputs/figures/.gitkeep
+!outputs/tables/.gitkeep
+
+# Notebook and local scratch
+.ipynb_checkpoints/
+*.tmp
+*.log
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+Desktop.ini
